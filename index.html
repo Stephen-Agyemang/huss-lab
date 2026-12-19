@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HUSS-LAB — move it, hear it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <span class="logo">HUSS<i>/</i>LAB</span>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">camera off</span></div>
+    <div class="seg" id="aspectSeg" title="Frame shape">
+      <button data-v="9:16">9:16</button><button data-v="16:9">16:9</button>
+    </div>
+    <button id="recBtn" class="rec" disabled title="Record a clip (R)"><span class="rec-dot"></span><span id="recLabel">REC</span></button>
+  </header>
+
+  <main class="grid">
+    <aside class="panel">
+      <h2>Moves</h2>
+      <div id="moveList" class="list"></div>
+      <button id="teachBtn" class="teach-btn">＋ Teach a move</button>
+
+      <h2 class="sound-h">Sound</h2>
+      <div class="sound">
+        <button class="play" id="playBtn" title="Preview">▶</button>
+        <div class="sound-meta"><b id="soundName">Huss Huss Huss</b><small id="soundInfo">loading…</small></div>
+        <button class="reset hidden" id="resetBtn" title="Go back to the original file">↺</button>
+      </div>
+      <button id="holdBtn" class="hold"><span class="hold-dot"></span><span class="hold-txt">Hold to record your voice</span></button>
+
+      <h2 class="sound-h">Punchline</h2>
+      <input id="punchIn" class="punch" maxlength="40" placeholder="Text after the 3rd huss (optional)" autocomplete="off" />
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="frame" id="frame">
+        <canvas id="stageCanvas"></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <div class="start-card">
+            <h1>MOVE.<br><em>MAKE&nbsp;NOISE.</em></h1>
+            <p>Every move lands a <b>huss</b>, right on time. Stand back so your upper body is in frame.</p>
+            <button id="startBtn" class="go">Start camera</button>
+            <p class="err" id="startErr"></p>
+          </div>
+        </div>
+
+        <div class="overlay teach hidden" id="teachOverlay">
+          <div class="teach-count" id="teachCount">3</div>
+          <div class="teach-msg" id="teachMsg">get ready</div>
+          <div class="teach-bar"><i id="teachBar"></i></div>
+        </div>
+
+        <div class="hint hidden" id="hint"></div>
+
+        <div class="rec-badge hidden" id="recBadge"><span></span><b id="recTime">00:00</b></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="teachDialog">
+    <form method="dialog">
+      <h3>Name your move</h3>
+      <input id="moveName" maxlength="24" placeholder="e.g. Shoulder Pop" autocomplete="off" />
+      <p>After a 3-second countdown, do the move <b>3–5 times</b> in 5 seconds.</p>
+      <div class="dlg-actions"><button value="cancel" class="ghost">Cancel</button><button value="go" class="go sm">Start</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="clipDialog">
+    <video id="clipVideo" controls playsinline></video>
+    <div class="dlg-actions"><button id="clipClose" class="ghost">Retake</button><a id="clipDl" class="go sm" download>Download</a></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <video id="cam" class="cam" playsinline muted></video>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

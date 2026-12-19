@@ -1,0 +1,9 @@
+# Audio and video are not shared in this repo
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.MP4
+*.mov
+*.webm
+.DS_Store
