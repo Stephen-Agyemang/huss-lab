@@ -53,6 +53,10 @@ The stick figure and dots only show while you set up, never in the clip. You get
 
 Pose detection runs in the browser with MediaPipe Pose Landmarker, loaded from a CDN, so the first load needs internet. Your camera video stays on your computer. Nobody else sees you practising.
 
+## Credits
+
+The huss huss huss trend comes from [@larpniverse](https://www.tiktok.com/@larpniverse) on TikTok, whose Roblox basketball video (November 2026) gave the internet its new favourite breathing pattern. All husses respectfully theirs. HUSS-LAB is a fan project and isn't affiliated with them.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
