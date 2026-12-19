@@ -1,7 +1,6 @@
 # HUSS-LAB
 
-Your laptop watches you swipe your arm and says "huss" for you. Three swipes, three husses. Science has finally caught up with the trend.
-
+Your laptop watches you swipe your arm and says "huss" for you. Three swipes, three husses.
 ## Run it
 
 ```bash
@@ -10,7 +9,7 @@ cd huss-lab
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000> in Chrome. It has to be served from localhost: browsers won't hand a `file://` page your camera, and honestly, fair enough. If the page looks out of date after an update, press **Cmd+Shift+R**.
+Open <http://localhost:8000> in Chrome or any browser of your choice (Tested on Chrome though). It has to be served from localhost: browsers won't hand a `file://` page your camera, and honestly, fair enough. If the page looks out of date after an update, press **Cmd+Shift+R**.
 
 ## Get the huss
 
