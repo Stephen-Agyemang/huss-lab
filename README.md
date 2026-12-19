@@ -1,6 +1,9 @@
 # HUSS-LAB
 
 Your laptop watches you swipe your arm and says "huss" for you. Three swipes, three husses.
+
+![HUSS-LAB: the moves panel, the sound box and the camera stage, waiting for you to press Start camera](docs/screenshot.png)
+
 ## Run it
 
 ```bash
